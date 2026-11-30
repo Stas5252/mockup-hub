@@ -3,27 +3,12 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const logo = document.querySelector(".logo-build");
   const replay = document.querySelector(".replay");
-  const partButtons = document.querySelectorAll("[data-logo-part]");
   const revealed = document.querySelectorAll(".reveal");
   let scroll;
-  let inspectedPart;
-
-  function inspect(part) {
-    inspectedPart = part;
-    logo.classList.remove("is-assembling");
-    logo.classList.toggle("is-inspecting", Boolean(part));
-    logo.querySelectorAll(".part").forEach((image) => {
-      image.classList.toggle("selected", Boolean(part) && image.classList.contains(`part-${part}`));
-    });
-    partButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.logoPart === part));
-    });
-  }
 
   function assemble() {
-    if (!logo) return;
-    inspect(null);
-    if (reduced.matches) return;
+    if (!logo || reduced.matches) return;
+    logo.classList.remove("is-assembling");
     void logo.offsetWidth;
     logo.classList.add("is-assembling");
   }
@@ -55,16 +40,9 @@
     assemble();
   }
 
-  if (logo && replay) {
+  if (replay) {
     replay.hidden = false;
     replay.addEventListener("click", assemble);
-    partButtons.forEach((button) => {
-      button.hidden = false;
-      button.addEventListener("click", () => {
-        const part = button.dataset.logoPart;
-        inspect(inspectedPart === part ? null : part);
-      });
-    });
   }
 
   if ("IntersectionObserver" in window && !reduced.matches) {
