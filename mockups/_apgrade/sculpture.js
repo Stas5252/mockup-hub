@@ -38,45 +38,83 @@ function studioReflection(renderer) {
   return environment.texture;
 }
 
-function ribbon({ radius, height, ripple, depth, width, thickness, twist }) {
-  const longitudinal = 280;
-  const profile = 40;
-  const positions = [];
-  const indices = [];
-  const point = (t) => {
-    const r = radius + ripple * Math.cos(3 * t);
-    return new THREE.Vector3(r * Math.cos(t), height * r * Math.sin(t), depth * Math.sin(2 * t + .2));
-  };
+function outline(points) {
+  const shape = new THREE.Shape();
+  shape.moveTo(...points[0]);
+  for (const point of points.slice(1)) shape.lineTo(...point);
+  shape.closePath();
+  return shape;
+}
 
-  for (let i = 0; i < longitudinal; i++) {
-    const t = i / longitudinal * Math.PI * 2;
-    const center = point(t);
-    const tangent = point(t + .001).sub(point(t - .001)).normalize();
-    const cross = new THREE.Vector3(Math.cos(t), Math.sin(t), 0);
-    cross.addScaledVector(tangent, -cross.dot(tangent)).normalize();
-    cross.applyAxisAngle(tangent, t * twist + .48 * Math.sin(2 * t) + .31);
-    const normal = tangent.clone().cross(cross).normalize();
-    for (let j = 0; j < profile; j++) {
-      const angle = j / profile * Math.PI * 2;
-      const superellipse = (x) => Math.sign(x) * Math.abs(x) ** .43;
-      const across = superellipse(Math.cos(angle)) * width * (.83 + .17 * Math.sin(3 * t + .3));
-      const outward = superellipse(Math.sin(angle)) * thickness;
-      const vertex = center.clone().addScaledVector(cross, across).addScaledVector(normal, outward);
-      positions.push(vertex.x, vertex.y, vertex.z);
+function cut(shape, material, depth, bevel) {
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel,
+    bevelSegments: 4, curveSegments: 72, steps: 1,
+  });
+  return new THREE.Mesh(geometry, material);
+}
 
-      const next = (i + 1) % longitudinal;
-      const a = i * profile + j;
-      const b = i * profile + (j + 1) % profile;
-      const c = next * profile + j;
-      const d = next * profile + (j + 1) % profile;
-      indices.push(a, b, c, b, d, c);
+function cog(chrome, inset, innerMetal) {
+  const teeth = 16;
+  const rim = [];
+  for (let tooth = 0; tooth < teeth; tooth++) {
+    for (const [step, radius] of [[0, 1.04], [.19, 1.04], [.29, 1.21], [.62, 1.21], [.72, 1.04], [.89, 1.04]]) {
+      const angle = (tooth + step) / teeth * Math.PI * 2;
+      rim.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
     }
   }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
+  const aperture = new THREE.Path();
+  aperture.absarc(0, 0, .68, 0, Math.PI * 2, true);
+  const gearShape = outline(rim);
+  gearShape.holes.push(aperture);
+  const result = new THREE.Group();
+  result.add(cut(gearShape, chrome, .25, .033));
+
+  const ringProfile = [
+    [.66, .11], [.70, .10], [.75, .12], [.76, .25], [.79, .285],
+    [.88, .285], [.89, .26], [.90, .235], [.96, .22], [.96, .20],
+  ].map(([x,y]) => new THREE.Vector2(x,y));
+  const ring = new THREE.Mesh(new THREE.LatheGeometry(ringProfile, 144), innerMetal);
+  ring.rotation.x = Math.PI / 2;
+  result.add(ring);
+  for (const radius of [.82, .845, .895]) {
+    const groove = new THREE.Mesh(new THREE.TorusGeometry(radius, .008, 7, 128), inset);
+    groove.position.z = radius > .87 ? .25 : .285;
+    result.add(groove);
+  }
+  return result;
+}
+
+function letter(brushed, chrome) {
+  const shape = outline([[-1.54,-1.28],[-.24,1.40],[.47,1.40],[1.72,-1.28],[.92,-1.28],[.69,-.70],[-.54,-.70],[-.78,-1.28]]);
+  const counter = new THREE.Path();
+  counter.moveTo(-.30,-.18);
+  counter.lineTo(.12,.74);
+  counter.lineTo(.46,-.18);
+  counter.closePath();
+  shape.holes.push(counter);
+  const assembly = new THREE.Group();
+  assembly.add(cut(shape, chrome, .34, .058));
+  const face = cut(shape, brushed, .016, .016);
+  face.position.set(0, 0, .37);
+  face.scale.set(.97,.97,1);
+  assembly.add(face);
+  return assembly;
+}
+
+function arrow(chrome, inset, lime) {
+  const assembly = new THREE.Group();
+  const spine = outline([[-1.8,-1.55],[-.72,-.70],[.30,-.32],[1.19,.69],[.89,.96],[2.12,1.32],[1.85,.08],[1.57,.35],[.55,-.79],[-.49,-1.19],[-1.10,-1.63]]);
+  assembly.add(cut(spine, chrome, .23, .056));
+  const trim = outline([[-1.49,-1.42],[-.64,-.79],[.37,-.41],[1.70,.99],[1.77,.97],[.43,-.47],[-.62,-.85],[-1.43,-1.43]]);
+  const track = cut(trim, inset, .015, .009);
+  track.position.z = .283;
+  assembly.add(track);
+  const line = outline([[-1.36,-1.35],[-.60,-.79],[.37,-.424],[1.594,.86],[1.62,.85],[.38,-.45],[-.59,-.818],[-1.32,-1.35]]);
+  const inlay = cut(line, lime, .009, .007);
+  inlay.position.z = .309;
+  assembly.add(inlay);
+  return assembly;
 }
 
 function mount() {
@@ -101,56 +139,80 @@ function mount() {
   scene.add(sculpture);
 
   const chrome = new THREE.MeshStandardMaterial({
-    color: 0xeaf0ff, metalness: 1, roughness: .165, envMapIntensity: 1.8,
-    side: THREE.DoubleSide,
+    color: 0xd9dce1, metalness: 1, roughness: .19, envMapIntensity: 1.9,
   });
-  const bright = chrome.clone();
-  bright.color.set(0xebffc7);
-  bright.roughness = .23;
+  const nickel = new THREE.MeshStandardMaterial({
+    color: 0x838990, metalness: .98, roughness: .29, envMapIntensity: 1.6,
+  });
+  const brushed = new THREE.MeshPhysicalMaterial({
+    color: 0xb4bbc6, metalness: .98, roughness: .27, envMapIntensity: 1.7,
+    anisotropy: .34, anisotropyRotation: .32,
+  });
+  const inset = new THREE.MeshStandardMaterial({ color: 0x262924, metalness: .75, roughness: .36 });
+  const lime = new THREE.MeshStandardMaterial({ color: 0xc8f82d, emissive: 0x455d02, emissiveIntensity: .65, metalness: .27, roughness: .37 });
 
-  const outer = new THREE.Mesh(ribbon({
-    radius: 1.46, height: .88, ripple: .23, depth: .38, width: .52, thickness: .13, twist: 1,
-  }), chrome);
-  outer.rotation.set(.32, -.15, -.36);
-  sculpture.add(outer);
-  const inner = new THREE.Mesh(ribbon({
-    radius: .83, height: 1.35, ripple: .09, depth: .48, width: .24, thickness: .10, twist: -1,
-  }), bright);
-  inner.rotation.set(.45, .95, .59);
-  inner.position.set(.44, .12, .24);
-  sculpture.add(inner);
+  const gear = cog(chrome, inset, nickel);
+  const housing = letter(brushed, chrome);
+  const indicator = arrow(chrome, inset, lime);
+  sculpture.add(gear, housing, indicator);
+  sculpture.position.set(-.03, .06, 0);
+  sculpture.rotation.set(-.31, -.32, -.095);
 
   const pointer = { x: 0, y: 0 };
-  const toggle = document.querySelector(".sculpture-toggle");
-  let paused = false;
+  const toggle = stage.querySelector(".sculpture-toggle");
+  const toggleLabel = toggle?.querySelector("span");
+  let exploded = false;
+  let engaged = 0;
   let visible = false;
   let animation = 0;
   let lastFrame = 0;
   let elapsed = 0;
 
   function draw() {
-    const seconds = elapsed * .001;
-    const scroll = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / stage.offsetHeight));
-    sculpture.rotation.x += (.16 + Math.sin(seconds * .52) * .19 + pointer.y * .22 - sculpture.rotation.x) * .065;
-    sculpture.rotation.y += (-.25 + Math.sin(seconds * .39) * .36 + pointer.x * .35 + scroll * .62 - sculpture.rotation.y) * .065;
-    sculpture.rotation.z = -.25 + Math.sin(seconds * .37) * .12;
+    const entry = preference.matches ? 0 : Math.max(0, 1 - elapsed / 1420) ** 2;
+    const wanted = exploded ? 1 : entry;
+    engaged = preference.matches ? wanted : THREE.MathUtils.lerp(engaged, wanted, .12);
+    gear.position.set(-.88 - 1.42 * engaged, .19 + .26 * engaged, -.36 - .14 * engaged);
+    gear.rotation.z = -.13 - engaged * .58;
+    housing.position.set(.01, -.03 - .25 * engaged, -.14 + .02 * engaged);
+    indicator.position.set(.035 + 1.66 * engaged, -.003 + .62 * engaged, .17 + .36 * engaged);
+    indicator.rotation.z = -.12 * engaged;
+    const scrolled = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / stage.offsetHeight));
+    const x = -.31 + pointer.y * .22;
+    const y = -.32 + pointer.x * .40 + scrolled * .30;
+    camera.position.z = Math.max(7.16, 8.35 / camera.aspect) + engaged * (camera.aspect < 1.6 ? 5.12 : 2.45);
+    sculpture.rotation.x = THREE.MathUtils.lerp(sculpture.rotation.x, x, .11);
+    sculpture.rotation.y = THREE.MathUtils.lerp(sculpture.rotation.y, y, .11);
     renderer.render(scene, camera);
     stage.classList.add("model-ready");
+    return elapsed < 1470 || Math.abs(wanted - engaged) > .003
+      || Math.abs(x - sculpture.rotation.x) > .003 || Math.abs(y - sculpture.rotation.y) > .003;
   }
 
   function tick(time) {
-    if (time - lastFrame >= 30) {
-      elapsed += lastFrame ? Math.min(48, time - lastFrame) : 0;
-      lastFrame = time;
-      draw();
+    if (lastFrame && time - lastFrame < 28) {
+      animation = requestAnimationFrame(tick);
+      return;
     }
-    animation = requestAnimationFrame(tick);
+    elapsed += lastFrame ? Math.min(48, time - lastFrame) : 16;
+    lastFrame = time;
+    if (draw()) {
+      animation = requestAnimationFrame(tick);
+    } else {
+      animation = 0;
+      lastFrame = 0;
+    }
+  }
+
+  function wake() {
+    if (!animation && visible && !preference.matches && !document.hidden) animation = requestAnimationFrame(tick);
   }
 
   function updateAnimation() {
     cancelAnimationFrame(animation);
+    animation = 0;
     lastFrame = 0;
-    if (visible && !paused && !preference.matches && !document.hidden) animation = requestAnimationFrame(tick);
+    wake();
   }
 
   const observer = new IntersectionObserver(([entry]) => {
@@ -163,7 +225,6 @@ function mount() {
     const { width, height } = entry.contentRect;
     if (!width || !height) return;
     camera.aspect = width / height;
-    camera.position.z = Math.max(7.65, 7.32 / camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     draw();
@@ -174,10 +235,13 @@ function mount() {
     const rect = stage.getBoundingClientRect();
     pointer.x = (event.clientX - rect.left) / rect.width - .5;
     pointer.y = (event.clientY - rect.top) / rect.height - .5;
+    wake();
   });
-  stage.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; });
+  stage.addEventListener("pointerleave", () => { pointer.x = pointer.y = 0; wake(); });
+  window.addEventListener("scroll", wake, { passive: true });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
+    visible = false;
     observer.disconnect();
     size.disconnect();
     cancelAnimationFrame(animation);
@@ -187,10 +251,11 @@ function mount() {
   if (toggle) {
     toggle.hidden = false;
     toggle.addEventListener("click", () => {
-      paused = !paused;
-      toggle.setAttribute("aria-pressed", String(paused));
-      toggle.textContent = paused ? "Продолжить 3D" : "Пауза 3D";
-      updateAnimation();
+      exploded = !exploded;
+      toggle.setAttribute("aria-pressed", String(exploded));
+      if (toggleLabel) toggleLabel.textContent = exploded ? "Собрать знак" : "Разнести детали";
+      if (preference.matches) draw();
+      else wake();
     });
   }
   document.addEventListener("visibilitychange", updateAnimation);
