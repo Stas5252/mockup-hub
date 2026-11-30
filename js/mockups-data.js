@@ -4,6 +4,26 @@
  */
 
 const MOCKUPS_DATA = [
+  {
+    id: "apgrade-graphite",
+    title: "Апгрейд — графит и хром",
+    category: "Услуги",
+    folder: "apgrade-graphite",
+    description: "Одностраничный макет в графитовых тонах с ярко-зелёным акцентом и анимированной хромированной композицией.",
+    tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
+    preview: "mockups/apgrade-graphite/preview/desktop.webp",
+    emoji: "↗"
+  },
+  {
+    id: "apgrade-blue",
+    title: "Апгрейд — белый и синий",
+    category: "Услуги",
+    folder: "apgrade-blue",
+    description: "Светлый одностраничный макет в фирменном синем цвете с неоновой анимацией сборки логотипа.",
+    tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
+    preview: "mockups/apgrade-blue/preview/desktop.webp",
+    emoji: "⚙"
+  },
 {
   "id": "monceree",
   "title": "MONCEREE — авторские сумки ручной работы",
