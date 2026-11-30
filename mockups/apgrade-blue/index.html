@@ -3,152 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Апгрейд для бизнеса. Внедрение CRM, построение отделов продаж, маркетинг, ИИ-контент, сайты и маркетплейсы.">
+  <meta name="description" content="Апгрейд для бизнеса. CRM, отделы продаж, маркетинг, ИИ-контент, сайты и маркетплейсы.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f7f8fb">
   <title>Апгрейд — белый и синий</title>
   <link rel="icon" href="../_apgrade/assets/favicon.png">
-  <link rel="stylesheet" href="../_apgrade/styles.css">
-  <script src="../_apgrade/motion.js" defer></script>
+  <link rel="preload" href="../_apgrade/assets/tildasans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../_apgrade/styles.css?v=2">
+  <script src="../_apgrade/boot.js?v=2"></script>
+  <script src="../letuchiy-korabl-final/js/vendor/lenis.min.js" defer></script>
+  <script src="../_apgrade/motion.js?v=2" defer></script>
+
 </head>
-<body class="theme-blue">
+<body class="theme-blue" id="top">
+  <div class="intro" aria-hidden="true">
+    <div class="intro-brand"><img src="../_apgrade/assets/mark.webp" alt=""><span>Апгрейд<span>.</span></span></div>
+    <span class="intro-rule"></span>
+  </div>
   <a class="skip" href="#main">Перейти к содержанию</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Апгрейд, в начало"><img src="../_apgrade/assets/mark.webp" width="38" height="38" alt=""><span>АПГРЕЙД</span></a>
-      <nav aria-label="Основная навигация">
-        <a href="#services">Услуги</a>
-        <a href="#about">О нас</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <a class="button header-cta" href="#contacts">Обсудить проект</a>
+      <a class="brand" href="#top" aria-label="Апгрейд, в начало"><img src="../_apgrade/assets/mark.webp" alt=""><b>Апгрейд<span>.</span></b></a>
+      <nav aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#about">О нас</a><a href="#faq">FAQ</a></nav>
+      <a class="header-cta" href="#contacts">Связаться <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a>
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> CRM · Продажи · Маркетинг</p>
-        <h1 id="hero-heading">Апгрейд<br><em>для бизнеса</em></h1>
-        <p class="hero-intro">Строим отделы продаж, внедряем CRM и запускаем маркетинг. Создаём сайты и ИИ-контент, помогаем выйти на маркетплейсы.</p>
+
+    <section class="blue-hero wrap" aria-labelledby="hero-heading">
+      <div class="blue-copy">
+        <p class="section-kicker">CRM / Продажи / Маркетинг</p>
+        <h1 id="hero-heading"><span class="hero-line"><span>Бизнес</span></span><span class="hero-line"><span>в системе.</span></span></h1>
+        <p class="lead hero-lead">Внедряем CRM, строим отделы продаж и запускаем продвижение. Помогаем связать эти задачи в один рабочий процесс.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#contacts">Оставить заявку</a>
-          <a class="button secondary" href="#services">Смотреть услуги</a>
+          <a class="button primary" href="#contacts">Обсудить проект <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+          <a class="discover" href="#services">Услуги <span class="arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 4v12m-4-4 4 4 4-4"/></svg></span></a>
         </div>
       </div>
-      <div class="hero-art logo-stage">
-        <span class="stage-frame" aria-hidden="true"></span>
-        <span class="stage-orbit" aria-hidden="true"></span>
-        <div class="logo-build is-assembling" role="img" aria-label="Логотип Апгрейд. CRM. Продажи. Рост.">
+      <figure class="logo-stage">
+        <div class="logo-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="logo-build" role="img" aria-label="Логотип Апгрейд. CRM. Продажи. Рост.">
           <img class="part part-gear" src="../_apgrade/assets/gear.webp" width="512" height="476" alt="">
           <img class="part part-letter" src="../_apgrade/assets/letter.webp" width="512" height="476" alt="">
           <img class="part part-arrow" src="../_apgrade/assets/arrow.webp" width="512" height="476" alt="">
           <img class="part part-word" src="../_apgrade/assets/word.webp" width="512" height="476" alt="">
         </div>
-        <button class="replay" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6"/></svg>Повторить анимацию</button>
-      </div>
+        <figcaption><span>Фирменный знак</span><button class="replay" type="button" hidden><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 1 2 4.7M3.5 5.8V10h4.2"/></svg> Повторить сборку</button></figcaption>
+      </figure>
     </section>
 
-    <section class="section services" id="services" aria-labelledby="services-heading">
+    <section id="services" class="blue-services section">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="services-heading">Наши услуги</h2>
-          <p>От настройки процессов внутри компании до продвижения и новых каналов продаж.</p>
-        </div>
-        <ul class="service-grid">
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/crm">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v15H3z M3 9h18 M9 9v10 M6 6.5h1"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>Внедрение CRM-систем</h3>
-            <p>Подберём и настроим CRM под ваши процессы, чтобы заявки, сделки и аналитика были в одном месте.</p>
-          </a>
-        </li>
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/sales">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16 M7 16v-4 M12 16V9 M17 16V5 M15 5h2v2"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>Построение отделов продаж</h3>
-            <p>Разработаем структуру отдела, подберём и обучим сотрудников, проведём аудит воронки продаж.</p>
-          </a>
-        </li>
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/marketing">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 1-6-6 M16 11a4 4 0 1 1-3-3 M12 12l8-8 M16 4h4v4"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>Маркетинг</h3>
-            <p>Разработаем стратегию и запустим рекламу в Яндекс Директе, ВКонтакте и на Авито.</p>
-          </a>
-        </li>
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/ai-photo">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z M20 3v4 M18 5h4"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>ИИ-контент</h3>
-            <p>Создадим фото и видео для ваших продуктов и рекламных кампаний с помощью ИИ.</p>
-          </a>
-        </li>
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/website">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 8h18 M10 12l-2 2 2 2 M14 12l2 2-2 2"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>Разработка сайтов</h3>
-            <p>Сделаем сайт под ключ и настроим SEO, чтобы клиентам было проще найти ваш бизнес.</p>
-          </a>
-        </li>
-        <li>
-          <a class="service-card" href="https://ai-apgrade.ru/market">
-            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9 M8 6l8 4"/></svg></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-            <h3>Работа с маркетплейсами</h3>
-            <p>Поможем с первой отгрузкой, карточками товаров, юнит-экономикой, SEO и рекламой.</p>
-          </a>
-        </li>
+        <div class="blue-section-head reveal"><p class="section-kicker">Услуги</p><h2>От настройки CRM<br>до выхода на рынок.</h2></div>
+        <ul class="blue-service-grid">
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/crm">
+              <span class="service-type">Система</span>
+              <h3>Внедрение CRM</h3><p>Заявки, сделки и аналитика в одном месте. Подбираем и настраиваем CRM под ваши процессы.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/sales">
+              <span class="service-type">Команда</span>
+              <h3>Отделы продаж</h3><p>Строим отдел с нуля или разбираем действующую воронку. Подбираем и обучаем сотрудников.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/marketing">
+              <span class="service-type">Стратегия</span>
+              <h3>Маркетинг</h3><p>Разрабатываем стратегию и запускаем рекламу в Яндекс Директе, ВКонтакте и на Авито.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/ai-photo">
+              <span class="service-type">Продакшен</span>
+              <h3>ИИ-контент</h3><p>Создаём фото и видео для продуктов, сайтов и рекламных кампаний.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/website">
+              <span class="service-type">Веб</span>
+              <h3>Разработка сайтов</h3><p>Проектируем сайты под ключ и настраиваем SEO, чтобы клиентам было проще вас найти.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="blue-service reveal">
+            <a href="https://ai-apgrade.ru/market">
+              <span class="service-type">Торговля</span>
+              <h3>Маркетплейсы</h3><p>Помогаем с первой отгрузкой, карточками, юнит-экономикой и рекламой.</p><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
-
-    <section class="section wrap" id="about" aria-labelledby="about-heading">
-      <div class="about-grid">
-        <div class="about-copy">
-          <h2 id="about-heading">Апгрейд на каждом этапе роста</h2>
-          <p>Помогаем компаниям наладить продажи, выбрать инструменты под свои задачи и найти новые точки роста.</p>
-          <div class="stat"><strong>200+</strong><span>бизнесов, с которыми<br> работала наша команда</span></div>
-        </div>
-        <img class="about-img" src="../_apgrade/assets/team.webp" alt="Рабочая встреча команды за столом" width="1000" height="723" loading="lazy">
-      </div>
+    <section class="wrap blue-about section" id="about">
+      <div class="reveal"><p class="section-kicker">О команде</p><h2>Растём вместе<br>с вашим бизнесом.</h2><p class="lead">Подбираем решения под задачи компании, объясняем, как они устроены, и помогаем команде внедрить изменения.</p></div>
+      <div class="blue-experience reveal"><p class="big-stat">200<span>+</span></p><p>бизнесов в разных отраслях уже работали с нашей командой</p></div>
     </section>
-
-    <section class="section wrap faq" id="faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Частые вопросы</h2>
-      <div class="faq-list">
+    <section class="wrap section faq" id="faq">
+      <div class="reveal"><p class="section-kicker">FAQ</p><h2>Частые<br> вопросы</h2></div>
+      <div class="faq-list reveal">
         <details><summary>Какие услуги вы предоставляете?</summary><p>Строим отделы продаж, внедряем CRM, занимаемся маркетингом, создаём ИИ-контент и сайты, сопровождаем работу на маркетплейсах.</p></details>
         <details><summary>Сколько стоят ваши услуги?</summary><p>Стоимость зависит от объёма и сложности работы. Свяжитесь с нами, чтобы получить индивидуальное предложение.</p></details>
         <details><summary>Какие условия работы вы предлагаете?</summary><p>Работаем по договору. Условия обсуждаем индивидуально с каждым клиентом.</p></details>
         <details><summary>Какие CRM-системы вы внедряете?</summary><p>Подбираем CRM под задачи бизнеса и настраиваем её под ваши процессы. Работаем в том числе с Битрикс24 и amoCRM.</p></details>
       </div>
     </section>
-
-    <section class="section wrap" id="contacts" aria-labelledby="contact-heading">
-      <div class="contact-panel">
-        <div>
-          <h2 id="contact-heading">Обсудим ваш проект</h2>
-          <p>Расскажите о задаче. Поможем определить, с чего начать.</p>
-          <a class="button contact-cta" href="https://ai-apgrade.ru/#rec2333303851">Перейти к заявке</a>
-        </div>
+    <section class="contact" id="contacts">
+      <div class="wrap contact-inner reveal">
+        <div><p class="section-kicker">Контакты</p><h2>Обсудим<br>ваш проект.</h2>
+        <a class="button contact-cta" href="https://ai-apgrade.ru/#rec2333303851">Оставить заявку <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
         <address>
           <a href="tel:+79330918008">+7 (933) 091-80-08</a>
           <a href="mailto:apgraderu@mail.ru">apgraderu@mail.ru</a>
-          <div class="socials">
-            <a href="https://t.me/viktoria_apgrade">Telegram</a>
-            <a href="https://vk.ru/ai.apgrade">ВКонтакте</a>
-          </div>
+          <div class="socials"><a href="https://t.me/viktoria_apgrade">Telegram <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="https://vk.ru/ai.apgrade">ВКонтакте <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a></div>
         </address>
       </div>
     </section>
   </main>
   <footer class="wrap footer">
-    <a class="brand" href="#top" aria-label="Апгрейд, в начало"><img src="../_apgrade/assets/mark.webp" width="38" height="38" alt=""><span>АПГРЕЙД</span></a>
-    <a href="https://ai-apgrade.ru/">ai-apgrade.ru</a>
+    <a class="brand" href="#top" aria-label="Апгрейд, в начало"><img src="../_apgrade/assets/mark.webp" alt=""><b>Апгрейд<span>.</span></b></a>
+    <a href="https://ai-apgrade.ru/">ai-apgrade.ru <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 15 15 5M7 5h8v8"/></svg></a>
+    <a href="#top">Наверх <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 16V4m-4 4 4-4 4 4"/></svg></a>
   </footer>
 </body>
 </html>
