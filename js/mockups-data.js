@@ -11,7 +11,7 @@ const MOCKUPS_DATA = [
     folder: "apgrade-graphite",
     description: "Графитовый макет с интерактивной скульптурой из хрома и лаймового стекла.",
     tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
-    preview: "mockups/apgrade-graphite/preview/desktop.webp",
+    preview: "mockups/apgrade-graphite/preview/desktop.webp?v=2",
     emoji: "↗"
   },
   {
@@ -21,7 +21,7 @@ const MOCKUPS_DATA = [
     folder: "apgrade-blue",
     description: "Бело-синий макет с объёмной сборкой логотипа из голубого стекла и кейсом отдела продаж.",
     tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
-    preview: "mockups/apgrade-blue/preview/desktop.webp",
+    preview: "mockups/apgrade-blue/preview/desktop.webp?v=2",
     emoji: "⚙"
   },
 {

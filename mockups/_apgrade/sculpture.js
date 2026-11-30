@@ -175,8 +175,6 @@ function usesSoftwareRendering(renderer) {
 async function mount() {
   const isLight = stage.dataset.scene === "logo";
   const canvas = stage.querySelector("canvas");
-  const toggle = stage.querySelector(".sculpture-toggle");
-  const toggleLabel = toggle?.querySelector("span");
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -202,7 +200,6 @@ async function mount() {
   let previousTime = 0;
   let elapsed = isLight ? 2100 : 0;
   let visible = false;
-  let alternate = false;
   let contextLost = false;
 
   function draw() {
@@ -233,7 +230,7 @@ async function mount() {
       const { sculpture, ribbon, rim } = model;
       const scroll = Math.max(0,-stage.getBoundingClientRect().top / stage.offsetHeight);
       const x = .16 + pointer.y * .26 + scroll * .31;
-      const y = (alternate ? .63 : -.21) + pointer.x * .40 - scroll * .31;
+      const y = -.21 + pointer.x * .40 - scroll * .31;
       sculpture.rotation.x = reduced ? x : THREE.MathUtils.lerp(sculpture.rotation.x,x,.105);
       sculpture.rotation.y = reduced ? y : THREE.MathUtils.lerp(sculpture.rotation.y,y,.105);
       const entrance = (1 - amount) ** 2;
@@ -309,17 +306,6 @@ async function mount() {
       wake();
     }
   }
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener("click",() => {
-      alternate = !alternate;
-      toggle.setAttribute("aria-pressed",String(alternate));
-      if (toggleLabel) toggleLabel.textContent = alternate ? "Исходный ракурс" : "Повернуть объект";
-      if (preference.matches) draw();
-      else wake();
-    });
-  }
-
   canvas.addEventListener("webglcontextlost",(event) => {
     event.preventDefault();
     contextLost = true;
@@ -327,7 +313,6 @@ async function mount() {
     intersection.disconnect();
     resize.disconnect();
     stage.classList.remove("model-ready");
-    if (toggle) toggle.hidden = true;
   });
   document.addEventListener("visibilitychange",() => { if (document.hidden) stop(); else wake(); });
   preference.addEventListener("change",() => { stop(); draw(); wake(); });

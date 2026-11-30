@@ -2,14 +2,11 @@
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const logo = document.querySelector(".logo-build");
-  const replay = document.querySelector(".replay");
   const revealed = document.querySelectorAll(".reveal");
   let scroll;
 
   function assemble() {
     if (!logo || reduced.matches) return;
-    logo.classList.remove("is-assembling");
-    void logo.offsetWidth;
     logo.classList.add("is-assembling");
     logo.dataset.assemblyStart = String(performance.now());
     document.dispatchEvent(new Event("apgrade:assemble"));
@@ -40,11 +37,6 @@
     Promise.all([delay(330), Promise.race([ready, delay(950)])]).then(release);
   } else {
     assemble();
-  }
-
-  if (replay) {
-    replay.hidden = false;
-    replay.addEventListener("click", assemble);
   }
 
   if ("IntersectionObserver" in window && !reduced.matches) {
