@@ -9,7 +9,7 @@ const MOCKUPS_DATA = [
     title: "Апгрейд — графит и хром",
     category: "Услуги",
     folder: "apgrade-graphite",
-    description: "Графитовый макет с хромированным 3D-объектом, лаймовым акцентом и кейсом стоматологии.",
+    description: "Графитовый макет с интерактивной скульптурой из хрома и лаймового стекла.",
     tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
     preview: "mockups/apgrade-graphite/preview/desktop.webp",
     emoji: "↗"
@@ -19,7 +19,7 @@ const MOCKUPS_DATA = [
     title: "Апгрейд — белый и синий",
     category: "Услуги",
     folder: "apgrade-blue",
-    description: "Бело-синий макет со сборкой фирменного знака в монохромной версии, схемой обработки заявки и кейсом отдела продаж.",
+    description: "Бело-синий макет с объёмной сборкой логотипа из голубого стекла и кейсом отдела продаж.",
     tags: ["CRM", "Маркетинг", "Лендинг", "Анимация"],
     preview: "mockups/apgrade-blue/preview/desktop.webp",
     emoji: "⚙"

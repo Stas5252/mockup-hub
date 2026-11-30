@@ -11,6 +11,8 @@
     logo.classList.remove("is-assembling");
     void logo.offsetWidth;
     logo.classList.add("is-assembling");
+    logo.dataset.assemblyStart = String(performance.now());
+    document.dispatchEvent(new Event("apgrade:assemble"));
   }
 
   function finishIntro() {
