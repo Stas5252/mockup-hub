@@ -31,7 +31,7 @@
         if (event.target === intro) finishIntro();
       }, { once: true });
     };
-    const imageAssets = document.querySelectorAll(".part, .sculpture-fallback");
+    const imageAssets = document.querySelectorAll(".part, .sculpture-fallback, .logo-poster");
     const ready = Promise.allSettled([
       document.fonts.ready,
       ...Array.from(imageAssets, (image) => image.decode()),

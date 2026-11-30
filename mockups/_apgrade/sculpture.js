@@ -164,6 +164,14 @@ async function blueModel(scene) {
   return { sign, sections };
 }
 
+function usesSoftwareRendering(renderer) {
+  const context = renderer.getContext();
+  const info = context.getExtension("WEBGL_debug_renderer_info");
+  if (!info) return false;
+  const device = context.getParameter(info.UNMASKED_RENDERER_WEBGL);
+  return /swiftshader|llvmpipe|softpipe|software/i.test(device);
+}
+
 async function mount() {
   const isLight = stage.dataset.scene === "logo";
   const canvas = stage.querySelector("canvas");
@@ -175,7 +183,11 @@ async function mount() {
   } catch {
     return;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.35));
+  if (usesSoftwareRendering(renderer)) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    return;
+  }
   renderer.setClearColor(isLight ? 0xe1ecfc : 0x12161a, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = isLight ? 1.16 : 1.25;
@@ -242,7 +254,7 @@ async function mount() {
       frame = requestAnimationFrame(tick);
       return;
     }
-    elapsed += previousTime ? Math.min(55,time - previousTime) : 16;
+    elapsed += previousTime ? time - previousTime : 16;
     previousTime = time;
     if (draw()) frame = requestAnimationFrame(tick);
     else {
@@ -271,6 +283,7 @@ async function mount() {
   const resize = new ResizeObserver(([entry]) => {
     const { width,height } = entry.contentRect;
     if (!width || !height || contextLost) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.3, 1100 / Math.max(width,height)));
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width,height,false);
